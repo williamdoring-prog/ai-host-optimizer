@@ -2,6 +2,18 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
+## 1.11.1 — 2026-11-29
+
+npm listing metadata refresh (no code change).
+
+- **Author** is now a proper object (`{ "name": "William Doring" }`); the previous
+  string (`"William (Liam) Doring"`) was mis-parsed by npm as name "William" with
+  a bogus URL "Liam".
+- **Description** updated to name the current capabilities (evidence-graded
+  checklist, measurement, MCP server + CLI).
+- **Keywords** expanded (local-llm, inference, benchmark, evidence,
+  quantization, cuda, rocm, apple-silicon, dgx, mcp-server, …).
+
 ## 1.11.0 — 2026-11-29
 
 MCP SDK v2: the server now serves both protocol revisions.
