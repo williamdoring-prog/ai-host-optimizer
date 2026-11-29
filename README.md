@@ -358,6 +358,11 @@ Each option is one or the other, and the CLI/MCP tell you which:
 - [`docs/launch.md`](docs/launch.md) — launch copy (Show HN / r/LocalLLaMA).
 - [`SECURITY.md`](SECURITY.md) — security policy and the design commitments.
 
+## Support
+
+This project is MIT and free to use. If it saved you time, you can support it via
+PayPal: <https://paypal.me/williamdoring>.
+
 ## Contributing
 
 Contributions are welcome — especially **new optimization options** and

@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
+## 1.11.2 — 2026-11-29
+
+- **Funding.** Added the npm `funding` field and a GitHub
+  `.github/FUNDING.yml` custom link (PayPal), plus a short "Support" section in
+  the README. No code change.
+
 ## 1.11.1 — 2026-11-29
 
 npm listing metadata refresh (no code change).

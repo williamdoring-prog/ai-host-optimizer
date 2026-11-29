@@ -1,0 +1,4 @@
+# GitHub "Sponsor" button configuration.
+# GitHub has no native PayPal integration, so it is listed as a custom link.
+custom:
+  - "https://paypal.me/williamdoring"
