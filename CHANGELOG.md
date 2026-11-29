@@ -2,6 +2,19 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
+## Unreleased — MCP SDK v2 (protocol `2026-07-28`)
+
+- Migrated from `@modelcontextprotocol/sdk` (v1, `1.32.2` — the last v1 release,
+  protocol revision `2025-11-25`) to **`@modelcontextprotocol/server` v2**, with
+  **`zod` 4** and `@modelcontextprotocol/client` v2 for tests.
+- The stdio entry now uses **`serveStdio`**, which negotiates the protocol era per
+  connection: the server serves both **`2025-11-25`** (legacy `initialize`) and
+  **`2026-07-28`** (stateless `server/discover`, per-request `_meta`, MRTR).
+- Verified over real stdio: `initialize` returns the 2025-era result, and
+  `server/discover` returns `supportedVersions: ["2026-07-28"]` with
+  `resultType`/`ttlMs`/`cacheScope`.
+- Tools, resources and prompts are unchanged; `server.json` needed no change.
+
 ## 1.10.0 — 2026-11-29
 
 Research pass: re-validated the registry against late-2026 primary sources and

@@ -171,6 +171,10 @@ Also exposed: **resources** (`aiho://registry/options`, `aiho://host/profile`,
 (`optimize_local_ai_host`, `explain_option`, `interpret_benchmark`). Tools remain
 the portable path; resources and prompts are additive.
 
+The server speaks **both** MCP protocol revisions — `2025-11-25` (legacy
+`initialize`) and `2026-07-28` (stateless `server/discover`) — negotiated per
+connection by the SDK v2 `serveStdio` entry.
+
 Published to the **official MCP Registry** as
 `io.github.williamdoring-prog/ai-host-optimizer` (see `server.json`).
 

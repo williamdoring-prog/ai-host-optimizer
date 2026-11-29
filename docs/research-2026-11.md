@@ -56,11 +56,9 @@
 
 ## Decision required
 
-**MCP SDK v2 migration.** Moving to `2026-07-28` means switching to the v2
-packages (`@modelcontextprotocol/server`), bumping **`zod` to `^4.2.0`**, and
-using `serveStdio`. It is the only forward path (v1 is EOL soon) but is a real
-dependency change with medium risk. Not done in this pass — see
-`docs/handoff.md` → "Open decisions".
+None outstanding — the **MCP SDK v2 migration is done**: the server now uses
+`@modelcontextprotocol/server` v2 + `zod` 4 with `serveStdio`, serving both
+`2025-11-25` and `2026-07-28`. `server.json` was already current.
 
 ## Deliberately not added (would break "lightweight")
 

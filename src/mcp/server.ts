@@ -11,8 +11,8 @@
  * but are not handed the machinery.
  */
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -406,9 +406,7 @@ export function createServer(engine: Engine = createEngine()): McpServer {
   return server;
 }
 
-/** Run the MCP server over stdio. */
+/** Run the MCP server over stdio (v2 `serveStdio` negotiates the protocol era). */
 export async function runMcpServer(): Promise<void> {
-  const server = createServer();
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  serveStdio(() => createServer());
 }

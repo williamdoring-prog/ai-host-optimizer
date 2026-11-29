@@ -149,16 +149,17 @@ sign-off first.
 
 | Package | Version | Licence |
 |---|---|---|
-| `@modelcontextprotocol/sdk` | ^1.32.2 | MIT |
-| `zod` | ^3.23.8 | MIT |
+| `@modelcontextprotocol/server` | ^2.4.0 | Apache-2.0 |
+| `zod` | ^4.6.7 | MIT |
+| `@modelcontextprotocol/client` (dev) | ^2.4.0 | Apache-2.0 |
 | `typescript` (dev) | ^5.6.0 | Apache-2.0 |
 | `tsx` (dev) | ^4.19.0 | MIT |
 | `@types/node` (dev) | ^22.7.0 | MIT |
 
-The project itself is MIT. TypeScript is Apache-2.0, which is compatible with
-MIT for use as a build tool. No copyleft (GPL/AGPL/LGPL) licence is present in
-the runtime or dev dependency tree at the time of writing; re-check with
-`npm ls --all` when dependencies change.
+The project itself is MIT. The MCP SDK v2 packages and TypeScript are
+Apache-2.0, which is permissive and MIT-compatible. No copyleft
+(GPL/AGPL/LGPL) licence is present in the runtime or dev dependency tree at the
+time of writing; re-check with `npm ls --all` when dependencies change.
 
 ## Code of conduct
 
