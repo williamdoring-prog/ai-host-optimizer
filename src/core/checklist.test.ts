@@ -283,10 +283,9 @@ test("isAdvisoryRole is true only for governed/ephemeral roles", () => {
 
 test("numeric levers use the guarded size op", () => {
   for (const id of [
-    "ollama-context-length",
-    "llama-ctx-size",
     "llama-batch-size",
     "llama-ubatch-size",
+    "llama-cache-reuse",
     "ollama-max-queue",
     "ollama-num-parallel",
   ]) {
@@ -333,15 +332,22 @@ test("a size option is implemented when the current value is already at least as
 });
 
 test("buildChecklist reports already-implemented options", () => {
-  const items = buildChecklist(fakeLinux, OPTIONS, { OLLAMA_CONTEXT_LENGTH: "8192" });
-  const ctx = items.find((i) => i.option.id === "ollama-context-length")!;
-  assert.equal(ctx.configuration?.state, "implemented");
+  const items = buildChecklist(fakeLinux, OPTIONS, { OLLAMA_MAX_QUEUE: "1024" });
+  const queue = items.find((i) => i.option.id === "ollama-max-queue")!;
+  assert.equal(queue.configuration?.state, "implemented");
 
   // A higher current value is also implemented (applying would not improve it).
-  const higher = buildChecklist(fakeLinux, OPTIONS, { OLLAMA_CONTEXT_LENGTH: "40000" });
+  const higher = buildChecklist(fakeLinux, OPTIONS, { OLLAMA_MAX_QUEUE: "4096" });
   assert.equal(
-    higher.find((i) => i.option.id === "ollama-context-length")!.configuration?.state,
+    higher.find((i) => i.option.id === "ollama-max-queue")!.configuration?.state,
     "implemented",
+  );
+
+  // A set variable that falls short is a remaining improvement (partial).
+  const short = buildChecklist(fakeLinux, OPTIONS, { OLLAMA_MAX_QUEUE: "256" });
+  assert.equal(
+    short.find((i) => i.option.id === "ollama-max-queue")!.configuration?.state,
+    "partial",
   );
 
   // A multi-target option is implemented when the targets that are set satisfy

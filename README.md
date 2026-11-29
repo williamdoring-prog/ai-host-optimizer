@@ -323,9 +323,10 @@ Each option is one or the other, and the CLI/MCP tell you which:
   `--list`, robust benchmark statistics (IQR/MAD + bootstrap CI, fixed params,
   workload profiles), tier A/A−/B/C/N, and container/cgroup/WSL/NUMA detection. ✅
 - **P2 (tranche 1)** — a `size` apply op with a numeric guard (never set a value
-  worse than the runtime default), context-length options for Ollama and
-  llama.cpp, and honest advisory entries for GPU visibility / HF offline / model
-  store relocation. ✅
+  worse than the runtime default); context-length options for Ollama and
+  llama.cpp (now **advisory** — their defaults are model/VRAM-dependent, so a
+  fixed value can shrink context); and honest advisory entries for GPU visibility
+  / HF offline / model store relocation. ✅
 - **P2 (tranche 2)** — more numeric levers via `size` (llama.cpp batch/ubatch,
   Ollama queue), `ollama-num-parallel` migrated to the guarded op, and
   `llama-gpu-layers` as advisory. **41 options, 14 applyable.** ✅
@@ -336,6 +337,13 @@ Each option is one or the other, and the CLI/MCP tell you which:
   each option's target variables against the current environment
   (`[ ]` / `[~]` / `[✓]`), direction-aware for numeric options, and
   `--recommend` skips what is already configured. ✅
+- **Research pass (2026-11)** — re-validated the registry against late-2026
+  primary sources (Ollama, llama.cpp, vLLM/SGLang/TensorRT-LLM, hardware/OS,
+  MCP). Corrected stale citation URLs, fixed the llama.cpp default port
+  (**8080 → 9931**), made the context-length options advisory, and added five
+  documented, reversible options (`pytorch-alloc-conf`, `llama-cache-reuse`,
+  `llama-metrics`, `ollama-no-cloud`, `ollama-load-timeout`).
+  **46 options, 17 applyable.** ✅
 - **M4** — browser UI and Tauri desktop UI. *(planned)*
 
 ## Documentation

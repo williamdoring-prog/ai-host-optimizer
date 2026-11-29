@@ -678,7 +678,7 @@ export async function runDoctor(engine: Engine, role: SystemRole, json = false):
     ok: runtime !== undefined,
     detail: runtime
       ? `${runtime.id} at ${runtime.base}`
-      : "none detected on loopback (Ollama :11434, llama.cpp :8080, vLLM :8000)",
+      : "none detected on loopback (Ollama :11434, llama.cpp :9931, vLLM :8000)",
   });
 
   const baseline = await loadBaseline();

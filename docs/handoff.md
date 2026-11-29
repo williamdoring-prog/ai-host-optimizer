@@ -13,7 +13,9 @@ as an **MCP server + CLI**.
 - **Released: `1.8.0`** — live on npm (`latest`) and the official MCP Registry (`isLatest`).
 - **On `main` (unreleased): benchmark history + regression detection** (`f4fea09`).
 - **Tests: 170/170** green (`npm test`); `typecheck`/`build`/`validate:registry` green.
-- Registry: **41 options, 14 applyable** (7 `env`, 6 `size`, 1 `systemd-dropin`).
+- Registry: **46 options, 17 applyable** (11 `env`, 5 `size`, 1 `systemd-dropin`).
+  Re-validated against late-2026 primary sources in
+  [`research-2026-11.md`](research-2026-11.md).
 - Runtime deps: **2** (`@modelcontextprotocol/sdk`, `zod`). Node ≥ 20.
 
 ## Repo & release state

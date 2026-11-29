@@ -383,7 +383,7 @@ export async function runBenchmark(
       params,
       memFreeMiB,
       note:
-        "No local inference runtime was detected on loopback (Ollama :11434, llama.cpp :8080, " +
+        "No local inference runtime was detected on loopback (Ollama :11434, llama.cpp :9931, " +
         "vLLM :8000), so nothing could be measured. Set OLLAMA_HOST / AIHO_LLAMACPP_URL / " +
         "AIHO_VLLM_URL, or AIHO_ALLOW_REMOTE_RUNTIME=1 for a remote runtime.",
     };

@@ -158,7 +158,7 @@ export function parseVllmDelta(
 /** The candidate endpoints, in detection order, from env with loopback defaults. */
 export function runtimeCandidates(): RuntimeEndpoint[] {
   const ollama = resolveEndpoint(process.env["OLLAMA_HOST"], "http://127.0.0.1:11434");
-  const llamacpp = resolveEndpoint(process.env["AIHO_LLAMACPP_URL"], "http://127.0.0.1:8080");
+  const llamacpp = resolveEndpoint(process.env["AIHO_LLAMACPP_URL"], "http://127.0.0.1:9931");
   const vllm = resolveEndpoint(process.env["AIHO_VLLM_URL"], "http://127.0.0.1:8000");
   return [
     { id: "ollama", ...ollama },

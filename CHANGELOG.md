@@ -2,6 +2,32 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
+## Unreleased — research pass (2026-11)
+
+Re-validated the registry against late-2026 primary sources and corrected the
+stale/wrong entries.
+
+- **Correctness fixes.**
+  - `llama-ctx-size` and `ollama-context-length` are now **advisory**: their
+    defaults are model/VRAM-dependent (`llama.cpp` default is 0 = the model's
+    trained context; Ollama tiers 4k/32k/256k by VRAM), so a fixed value can
+    *shrink* context.
+  - llama.cpp runtime detection default port fixed **8080 → 9931**.
+  - `vllm-attention-backend` reworded: `VLLM_ATTENTION_BACKEND` does not exist;
+    the lever is the `--attention-backend` CLI flag.
+  - `nvfp4-blackwell`, `rocm-backend`, `numa-binding`, `mlock`, `zram`,
+    `disk-swap`, `metal-mlx`, `qnn-npu`, `mig-inference-sizing`, `kv-offload`,
+    `prefix-caching`, `openvino-backend`, `arm64-native-builds`, `flash-attention`
+    updated with current facts.
+  - Stale citation URLs replaced across the registry (Ollama docs, llama.cpp
+    server README, vLLM env-vars/config pages, ROCm/Strix Halo, MLX, TensorRT-LLM,
+    DGX Spark).
+- **New options (all documented, reversible, no new dependencies):**
+  `pytorch-alloc-conf`, `llama-cache-reuse`, `llama-metrics`, `ollama-no-cloud`,
+  `ollama-load-timeout`.
+- Registry now **46 options, 17 applyable** (11 `env`, 5 `size`, 1 `systemd-dropin`).
+- See `docs/research-2026-11.md` for the findings and sources.
+
 ## 1.9.0 — 2026-11-29
 
 Benchmark history and regression detection.

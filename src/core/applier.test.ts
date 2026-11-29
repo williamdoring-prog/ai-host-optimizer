@@ -87,10 +87,10 @@ test("vLLM options contribute to the vllm target", () => {
 });
 
 test("a size option contributes env and is recorded as the size op", () => {
-  const plan = buildApplyPlan(planFor(["ollama-context-length"]));
-  assert.equal(plan.envByTarget["ollama"]?.["OLLAMA_CONTEXT_LENGTH"], "8192");
+  const plan = buildApplyPlan(planFor(["llama-cache-reuse"]));
+  assert.equal(plan.envByTarget["llama.cpp"]?.["LLAMA_ARG_CACHE_REUSE"], "256");
   assert.ok(plan.ops.includes("size"));
-  assert.ok(plan.files.some((f) => f.path.endsWith("ollama.env")));
+  assert.ok(plan.files.some((f) => f.path.endsWith("llama.cpp.env")));
 });
 
 test("llama.cpp size options render into llama.cpp.env", () => {

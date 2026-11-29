@@ -51,9 +51,9 @@ test("recommend can include advisory options on request", async () => {
 });
 
 test("recommend skips options that are already implemented", async () => {
-  const plan = await engineWith({ env: { OLLAMA_CONTEXT_LENGTH: "8192" } }).recommend("workstation");
+  const plan = await engineWith({ env: { OLLAMA_MAX_QUEUE: "1024" } }).recommend("workstation");
   const ids = plan.steps.map((s) => s.option.id);
-  assert.ok(!ids.includes("ollama-context-length"), "already-implemented option must be skipped");
+  assert.ok(!ids.includes("ollama-max-queue"), "already-implemented option must be skipped");
   assert.ok(ids.includes("flash-attention"), "unimplemented options are still recommended");
 });
 
@@ -118,13 +118,13 @@ test("calibrate without a baseline records nothing and says so", async () => {
 test("calibrate does not benchmark when everything selected is already implemented", async () => {
   let benchmarked = false;
   const engine = engineWith({
-    env: { OLLAMA_CONTEXT_LENGTH: "8192" },
+    env: { OLLAMA_MAX_QUEUE: "1024" },
     runBenchmark: async () => {
       benchmarked = true;
       throw new Error("benchmark should not run");
     },
   });
-  const report = await engine.calibrate(["ollama-context-length"]);
+  const report = await engine.calibrate(["ollama-max-queue"]);
   assert.equal(report.recorded.length, 0);
   assert.match(report.note, /already implemented/i);
   assert.equal(benchmarked, false);
@@ -134,8 +134,8 @@ test("generate produces registry-derived output", () => {
   const engine = engineWith();
   const dockerfile = engine.generate("dockerfile", ["hf-cache-location"]);
   assert.match(dockerfile, /ENV HF_HOME=/);
-  const sizeDockerfile = engine.generate("dockerfile", ["ollama-context-length"]);
-  assert.match(sizeDockerfile, /ENV OLLAMA_CONTEXT_LENGTH="8192"/);
+  const sizeDockerfile = engine.generate("dockerfile", ["llama-cache-reuse"]);
+  assert.match(sizeDockerfile, /ENV LLAMA_ARG_CACHE_REUSE="256"/);
 });
 
 test("benchmark appends a history record", async () => {
