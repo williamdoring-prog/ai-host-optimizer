@@ -2,7 +2,9 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
-## Unreleased — MCP SDK v2 (protocol `2026-07-28`)
+## 1.11.0 — 2026-11-29
+
+MCP SDK v2: the server now serves both protocol revisions.
 
 - Migrated from `@modelcontextprotocol/sdk` (v1, `1.32.2` — the last v1 release,
   protocol revision `2025-11-25`) to **`@modelcontextprotocol/server` v2**, with
