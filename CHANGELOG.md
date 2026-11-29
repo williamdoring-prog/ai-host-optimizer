@@ -2,10 +2,10 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
-## Unreleased — research pass (2026-11)
+## 1.10.0 — 2026-11-29
 
-Re-validated the registry against late-2026 primary sources and corrected the
-stale/wrong entries.
+Research pass: re-validated the registry against late-2026 primary sources and
+corrected the stale/wrong entries.
 
 - **Correctness fixes.**
   - `llama-ctx-size` and `ollama-context-length` are now **advisory**: their
