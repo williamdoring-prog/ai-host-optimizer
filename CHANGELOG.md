@@ -2,7 +2,9 @@
 
 All notable changes to this project. Format: `YYYY-MM-DD — summary`.
 
-## Unreleased — benchmark history and regression detection (AIHO-028)
+## 1.9.0 — 2026-11-29
+
+Benchmark history and regression detection.
 
 - Every benchmark run is appended to `<managedDir>/benchmark-history.json`,
   keyed by **(host, runtime, model, profile, config digest)**, capped at 500
