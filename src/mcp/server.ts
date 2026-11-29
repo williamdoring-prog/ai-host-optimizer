@@ -115,7 +115,7 @@ export function createServer(engine: Engine = createEngine()): McpServer {
       description: "Profile this host (read-only): OS, CPU, memory, GPU and detected local-AI tooling.",
       inputSchema: { role: roleField },
       outputSchema: { profile: z.record(z.string(), z.unknown()) },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ role }) => {
       const profile = await engine.profile(role);
@@ -138,7 +138,7 @@ export function createServer(engine: Engine = createEngine()): McpServer {
         role: z.string().optional(),
         items: z.array(z.record(z.string(), z.unknown())),
       },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ role }) => {
       const profile = await engine.profile(role);
@@ -163,7 +163,7 @@ export function createServer(engine: Engine = createEngine()): McpServer {
         "estimate. Read-only — nothing is applied.",
       inputSchema: { select: selectField, role: roleField },
       outputSchema: { plan: z.record(z.string(), z.unknown()) },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ select, role }) => {
       const plan = await engine.plan(select, role);
@@ -183,7 +183,7 @@ export function createServer(engine: Engine = createEngine()): McpServer {
         "resulting plan. Read-only.",
       inputSchema: { role: roleField },
       outputSchema: { plan: z.record(z.string(), z.unknown()) },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ role }) => {
       const plan = await engine.recommend(role);

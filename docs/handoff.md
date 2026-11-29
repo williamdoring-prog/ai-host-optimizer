@@ -105,8 +105,13 @@ Prerequisites / gotchas:
 - **Apply-over-MCP** (opt-in, consented): separate `--mcp-allow-apply` server with
   dry-run preview, out-of-band human confirmation, and a rollback handle. Default
   server stays read-only. Needs a design decision on the consent/elicitation flow.
-- **MCP protocol `2026-07-28`** (stateless `server/discover`, per-request `_meta`):
-  verify the pinned SDK supports it and clients negotiate it before adopting.
+- **MCP protocol `2026-07-28` / SDK v2 migration.** We are on
+  `@modelcontextprotocol/sdk` `1.32.2` — the **last v1 release**, which implements
+  protocol revision **`2025-11-25`** (the `2025-12-11` date is the *registry
+  schema*, a different calendar). `2026-07-28` (stateless `server/discover`,
+  per-request `_meta`, MRTR) requires **SDK v2** (`@modelcontextprotocol/server`,
+  `zod ^4.2.0`, `serveStdio`) — the only forward path; v1 EOL ~2027-01-27.
+  `server.json` is already current and needs no change.
 - **Surface decisions:** tool renaming (`get_host_profile`, …) is breaking — keep
   names + aliases? Collapse `sandbox`/`vm-host` roles? Calibration storage shared
   vs per-user?
